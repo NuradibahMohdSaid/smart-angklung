@@ -13,7 +13,7 @@ It has all 14 steps, from lecturer approval to the concert.
 
 - [x] Concept and note layout
 - [x] 16 angklung sounds prepared
-- [ ] Lecturer's approval to use phone sensors (do this first)
+- [x] Lecturer's approval for the web app
 - [ ] Web app: pads play the notes
 - [ ] Web app: shake to play
 - [ ] Shake limits tuned for all four players
