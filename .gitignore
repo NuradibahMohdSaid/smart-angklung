@@ -1,0 +1,13 @@
+# Assignment brief (belongs to the lecturer)
+PROJECT.docx
+
+# Original Freesound download (link is in the README)
+4799__parking-sun__angklung/
+4799__parking-sun__angklung.zip
+
+# Temporary files
+~$*
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,5 @@
+Angklung samples by Parking Sun, Freesound.org
+Pack: https://freesound.org/people/Parking%20Sun/packs/4799/
+Licence: CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/
+Changes: converted to mono 16-bit WAV, low rumble filtered, loudness matched, small tuning corrections.
+B3 (from A#3), C4 (from D4), A4 (from A#4) and E5 (from D5) were made by pitch-shifting.

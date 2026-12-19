@@ -1,0 +1,3 @@
+* text=auto
+*.pd text eol=lf
+*.wav binary
