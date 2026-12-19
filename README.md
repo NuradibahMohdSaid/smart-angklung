@@ -1,58 +1,72 @@
 # Smart Angklung
 
 A redesigned angklung (bamboo shaking instrument) for SKM4314 Multimodal Interaction.
-A traditional angklung plays one fixed note. Ours lets each player choose between four
-notes, and how they shake changes the sound. Four players together cover G3 to E5.
+
+A traditional angklung plays one fixed note. Ours is a handphone mounted on a bamboo frame.
+Each player touches a pad to choose one of four notes, then shakes to play it. How they shake
+changes the sound. Four players together cover G3 to E5.
+
+**New to the project? Start with the [group guide (PDF)](Smart_Angklung_Group_Guide.pdf).**
+It has all 14 steps, from lecturer approval to the concert.
 
 ## Status
 
 - [x] Concept and note layout
-- [x] Angklung samples prepared
-- [x] Pure Data keyboard patch written
-- [ ] Patch tested in Pure Data
-- [ ] One ESP32 + MPU6050 prototype
-- [ ] Touch pads, grip sensor and LEDs
-- [ ] Four finished angklungs
-- [ ] Write-up and performance
+- [x] 16 angklung sounds prepared
+- [ ] Lecturer's approval to use phone sensors (do this first)
+- [ ] Web app: pads play the notes
+- [ ] Web app: shake to play
+- [ ] Shake limits tuned for all four players
+- [ ] Extras: tilt, mute area, colours, vibration
+- [ ] Four bamboo frames with phone holders
+- [ ] Song, rehearsal and write-up
 
-## Planned system
+## How it works
 
-Sensors -> ESP32 -> laptop (Pure Data) -> speaker, with LEDs driven by the ESP32.
+Player -> phone sensors -> web app -> speaker
 
-| Player's action | Sensor | Effect |
+The app will be a web page that opens from a link, so there is nothing to install on the phones.
+
+| Player's action | Phone part | Effect |
 |---|---|---|
-| Shake harder | MPU6050 | Louder and brighter |
-| Shake faster | MPU6050 | Faster rattle |
-| Touch a pad | Capacitive touch | Chooses the note |
-| Squeeze the handle | Force-sensitive resistor | Short, muted note |
-| Tilt | MPU6050 | Echo or reverb |
+| Touch a pad | Touchscreen | Chooses the note |
+| Shake harder | Accelerometer | Louder and brighter |
+| Shake faster | Accelerometer | Faster rattle |
+| Tilt | Gyroscope | Echo |
+| Hold the mute area | Touchscreen | Short, muted note |
 
-## Try the keyboard test
+## Note layout
 
-1. Install [Pure Data](https://puredata.info/downloads/pure-data) (free).
-2. Download this whole repository. Keep the folders side by side.
-3. Open `angklung_pd/Smart_Angklung.pd`. It should show 16 notes loaded.
-4. Click the window and press the keys below.
-
-| Player | Pad 1 | Pad 2 | Pad 3 | Pad 4 |
+| Player | Pad 1 | Pad 2 | Pad 3 | Pad 4 (extra) |
 |---|---|---|---|---|
-| 1 | `1` G3 | `2` D4 | `3` A4 | `4` E5 |
-| 2 | `Q` A3 | `W` E4 | `E` B4 | `R` A#4 |
-| 3 | `A` B3 | `S` F4 | `D` C5 | `F` A#3 |
-| 4 | `Z` C4 | `X` G4 | `C` D5 | `V` F#4 |
+| 1 | G3 | D4 | A4 | E5 |
+| 2 | A3 | E4 | B4 | A#4 |
+| 3 | B3 | F4 | C5 | A#3 |
+| 4 | C4 | G4 | D5 | F#4 |
 
-The samples sound one octave higher than their names. All notes shift together, so
-melodies and chords are not affected.
+In the file names, `As` means A# and `Fs` means F#. For example, A#4 is `As4.wav`.
 
-## Folders
+The samples sound one octave higher than their names. All notes shift together, so melodies
+and chords are not affected.
 
-| Folder | Contents |
+## Files
+
+| File or folder | Contents |
 |---|---|
-| `angklung_pd` | Pure Data patches |
-| `angklung_samples_ready` | 16 notes used by the patch, plus listening tests |
+| `Smart_Angklung_Group_Guide.pdf` | The idea, the 14 steps, jobs and concert checklist |
+| `angklung_samples_ready` | The 16 notes for the app, plus listening tests |
+| `angklung_pd` | Optional: plays the notes from a laptop keyboard using [Pure Data](https://puredata.info/downloads/pure-data). Not tested yet, and not needed for the app |
+
+The app files (`index.html`, `style.css` and `app.js`) will go in the main folder.
+
+## Working together
+
+1. Click **Fetch origin** in GitHub Desktop before you start, then **Pull origin** if it appears.
+2. Commit with a short message that says what you changed or tested.
+3. Click **Push origin** when you finish.
 
 ## Credits
 
 Angklung samples by Parking Sun, [Freesound pack 4799](https://freesound.org/people/Parking%20Sun/packs/4799/),
 licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Samples were edited;
-see `angklung_samples_ready/CREDITS.txt` for the changes.
+see [CREDITS.txt](angklung_samples_ready/CREDITS.txt) for the changes.
