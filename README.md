@@ -15,7 +15,7 @@ It has all 14 steps, from lecturer approval to the concert.
 - [x] 16 angklung sounds prepared
 - [x] Lecturer's approval for the web app
 - [x] Main branch configured as the shared source
-- [ ] Web app: pads play the notes
+- [x] Web app: pads play the notes
 - [ ] Web app: shake to play
 - [ ] Shake limits tuned for all four players
 - [ ] Extras: tilt, mute area, colours, vibration
@@ -70,7 +70,7 @@ and chords are not affected.
 | `angklung_samples_ready` | The 16 notes for the app, plus listening tests |
 | `angklung_pd` | Optional: plays the notes from a laptop keyboard using [Pure Data](https://puredata.info/downloads/pure-data). Not tested yet, and not needed for the app |
 
-The app files (`index.html`, `style.css` and `app.js`) will go in the main folder.
+The app files (`index.html`, `style.css` and `app.js`) are in the main folder.
 
 ## Working together
 

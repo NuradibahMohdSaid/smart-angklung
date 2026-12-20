@@ -127,18 +127,41 @@ Verification:
 
 **Goal:** Build a reliable tap-controlled prototype.
 
-Tasks:
+#### Implementation Plan
 
-- Create `index.html`.
-- Create `style.css`.
-- Create `app.js`.
-- Add a player selector from 1 to 4.
-- Add a Start button.
-- Add four large touch pads.
-- Load one WAV file per pad or the complete 16-sample mapping.
-- Stop or retrigger the selected sound predictably.
-- Display clear status, note name, and audio state.
-- Add a player-specific visual style.
+Complete the work in this order so audio and note mapping are proven before polishing the interface:
+
+1. **Verify the audio assets**
+   - Inventory the 16 intended note samples and confirm their filenames, formats, and mappings.
+   - Resolve any mismatch between note names in the player table and filenames before wiring playback.
+2. **Build the page structure (`index.html`)**
+   - Add a player selector, Start button, status area, and four large note pads.
+   - Give each pad an accessible name that includes its note.
+3. **Add the responsive interface (`style.css`)**
+   - Make the pads easy to tap in portrait orientation and while holding the frame.
+   - Apply a clear player-specific colour and provide visible pressed/playing states.
+4. **Implement app state and audio (`app.js`)**
+   - Map each player’s four pads to the correct samples.
+   - Require the Start action to initialize browser audio before pad playback.
+   - Make repeated taps predictable: retrigger that pad’s note, and stop any previous note playback if it is still active.
+   - Update the status area with the selected player, note, and audio state; report unavailable or failed audio clearly.
+5. **Verify locally before deployment**
+   - Test every player/pad mapping and all 16 notes in a desktop browser.
+   - Check the layout at phone-sized portrait dimensions and reload for missing-asset errors.
+   - Record any browser or asset issues before moving on to Phase 3.
+
+#### Phase 2 Checklist
+
+Update this checklist at the end of each Phase 2 work response. Mark an item complete only after its verification passes; note blockers beside the relevant item.
+
+- [x] Confirm the 16 sample files, filenames, formats, and note mapping.
+- [x] Create `index.html` with player selection, Start, status, and four note pads.
+- [x] Create `style.css` with responsive portrait layout, large touch targets, and player-specific styling.
+- [x] Create `app.js` with player/pad mapping and Start-gated audio playback.
+- [x] Implement and verify predictable stop/retrigger behaviour and visible audio/note status.
+- [x] Test all 16 notes and player mappings in a desktop browser.
+- [x] Check phone-sized portrait layout and confirm reload produces no missing-sample errors.
+- [x] Phase 2 acceptance passed; ready to begin Phase 3 deployment.
 
 Verification:
 
@@ -152,20 +175,45 @@ Verification:
 
 **Goal:** Make the app accessible through the phones over a secure connection.
 
-Tasks:
+#### Implementation Plan
 
-- Publish the repository.
-- Enable GitHub Pages from the main branch.
-- Test the generated HTTPS URL.
-- Open the app on all four phones.
-- Test Chrome on Android and Safari on iPhone.
+Complete the release and checks in this order:
 
-Verification:
+1. **Prepare the release**
+   - Confirm Phase 2 acceptance checks are complete.
+   - Review and push the tested app and its sample assets from `dev`.
+   - Merge the reviewed changes into `main`; publish only the verified `main` branch.
+2. **Enable GitHub Pages**
+   - In the repository's Pages settings, choose deployment from the `main` branch root.
+   - Wait for the Pages deployment to finish successfully and copy its HTTPS URL.
+3. **Smoke-test the deployed site**
+   - Open the HTTPS URL in a desktop browser and reload it.
+   - Confirm the page, styles, script, and all sample files load; check the browser console for errors.
+   - Start audio and test the player selector and pads.
+4. **Test on phones**
+   - Open the HTTPS URL on all four phones; test Chrome on Android and Safari on iPhone as applicable.
+   - Select each phone's assigned player, tap Start, and test all four pads.
+   - Check the portrait layout, audio playback, and browser console/network errors.
+   - Record the device, browser, result, and any issue below before closing the phase.
 
-- The app loads on all phones without installing anything.
-- Audio plays after the Start button is tapped.
-- Browser console logs contain no unresolved asset or script errors.
-- Motion permission prompts are handled correctly.
+#### Phase 3 Checklist
+
+Update this checklist at the end of each Phase 3 work response. Check an item only after its verification passes; record any blocker or test details beside the relevant item.
+
+- [x] Document the Phase 3 sequence and acceptance checks.
+- [ ] Confirm Phase 2 acceptance; review and push the tested app from `dev`.
+- [ ] Merge the reviewed release into `main`.
+- [ ] Enable GitHub Pages from the `main` branch root and confirm deployment succeeds.
+- [ ] Record the published HTTPS URL in the README.
+- [ ] Smoke-test the deployed page, styles, script, samples, and audio in a desktop browser.
+- [ ] Test the deployed app on all four phones using Chrome on Android and Safari on iPhone as applicable.
+- [ ] Confirm each phone can start audio and play all four pads for its assigned player.
+- [ ] Confirm there are no unresolved asset, script, or browser errors; record device/browser results.
+- [ ] Phase 3 acceptance passed; ready to begin Phase 4 shake detection.
+
+**Deferred to Phase 4:** Motion permission prompts are not a Phase 3 acceptance requirement because shake detection has not been implemented yet. Request and test motion permission after an explicit Start action during Phase 4.
+
+**Phase 3 acceptance:** The published HTTPS app loads on all four phones without installation, each phone can start audio and play its assigned notes, and no unresolved deployment or asset errors remain.
 
 ### Phase 4: Shake Detection
 
