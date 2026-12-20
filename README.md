@@ -25,9 +25,12 @@ It has all 14 steps, from lecturer approval to the concert.
 ## Repository setup
 
 - The `main` branch is the shared source branch.
+- The `dev` branch is available for feature development.
+- Lecturer approval and team tool/access setup are confirmed.
 - New browser application files belong in the repository root.
 - All playback audio belongs in `angklung_samples_ready/`.
-- Fetch and pull `main` before starting work; push completed changes to `main`.
+- Fetch and pull `dev` before starting feature work; push completed changes to `dev`.
+- Merge `dev` into `main` only after the change is reviewed and verified.
 - Do not commit assignment briefs, downloaded source packs, or temporary local test files.
 
 ## How it works
@@ -63,6 +66,7 @@ and chords are not affected.
 | File or folder | Contents |
 |---|---|
 | `Smart_Angklung_Group_Guide.pdf` | The idea, the 14 steps, jobs and concert checklist |
+| `project-development-plan.md` | The detailed phase-by-phase development plan |
 | `angklung_samples_ready` | The 16 notes for the app, plus listening tests |
 | `angklung_pd` | Optional: plays the notes from a laptop keyboard using [Pure Data](https://puredata.info/downloads/pure-data). Not tested yet, and not needed for the app |
 
