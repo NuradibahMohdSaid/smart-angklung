@@ -201,7 +201,8 @@ Complete the release and checks in this order:
 Update this checklist at the end of each Phase 3 work response. Check an item only after its verification passes; record any blocker or test details beside the relevant item.
 
 - [x] Document the Phase 3 sequence and acceptance checks.
-- [ ] Confirm Phase 2 acceptance; review and push the tested app from `dev`.
+- [x] Confirm Phase 2 acceptance; locally test all 16 player/pad mappings and sample loads; push the release candidate from `dev`.
+- [x] Open a `dev` to `main` review PR: [PR #1](https://github.com/NuradibahMohdSaid/smart-angklung/pull/1).
 - [ ] Merge the reviewed release into `main`.
 - [ ] Enable GitHub Pages from the `main` branch root and confirm deployment succeeds.
 - [ ] Record the published HTTPS URL in the README.
