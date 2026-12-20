@@ -267,8 +267,8 @@ function playNote(pad, padIndex, shakeStrength) {
   filter.connect(gain);
   gain.connect(audioContext.destination);
   source.addEventListener("ended", () => {
-    pad.classList.remove("is-playing");
     if (activePlayback?.id === playback.id) {
+      pad.classList.remove("is-playing");
       activePlayback = undefined;
       setStatus(motionEnabled ? "Motion ready. Keep shaking to retrigger." : "Sound ready. Tap a pad to preview.", "ready");
     }
@@ -373,8 +373,9 @@ playerSelect.addEventListener("change", () => {
   resetShakeDetection();
   selectedPadIndex = 0;
   updatePlayerView();
-  if (activePlayback) {
-    stopCurrentNote();
+  const wasPlaying = Boolean(activePlayback);
+  if (wasPlaying) stopCurrentNote();
+  if (motionEnabled || wasPlaying) {
     setStatus(motionEnabled ? "Select a note, then shake to play." : "Sound ready. Tap a pad to preview.", "ready");
   }
 });

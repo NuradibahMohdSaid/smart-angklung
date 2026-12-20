@@ -242,18 +242,43 @@ Verification:
 - Sound stops within a defined and consistent delay after shaking stops.
 - Both Android and iPhone tests pass.
 
+#### Implementation and Verification Plan
+
+Phase 4 development can continue in the CDE without completing the administrative Phase 3 deployment work. The current app already implements shake playback; the remaining work is to verify it and tune it against real devices.
+
+1. **Confirm the local baseline**
+   - Recheck Start-gated audio and motion access, note selection, permission denial, and tap-preview fallback.
+   - Exercise synthetic motion for stillness, sustained start, direction-change retriggers, release, and player/note changes; check the console and mobile-width layout.
+   - Record the browser and results; fix and re-test any CDE-reproducible issues.
+2. **Prepare real-phone testing**
+   - Arrange a secure HTTPS origin accessible to the phones and Android Chrome and iPhone Safari devices. The repository admin handles the deferred Phase 3 Pages setup; do not treat deployment as completed until verified.
+   - Record each phone model, OS, browser version, player assignment, orientation, and permission result. Test granted and denied motion access where the device permits, including retry and tap-preview fallback.
+3. **Check real shake behaviour**
+   - For each phone, verify all four note selections, quiet stillness and normal handling, soft/medium/hard response, shake-speed retriggers, and stopping after motion ends.
+   - Starting acceptance targets: 30 seconds each of stillness and normal handling without unintended playback, and sound stopping within 500 ms after intentional shaking ends. Record failures and measured stop delays rather than assuming the implementation's 180 ms release timer is the complete delay.
+4. **Tune and repeat**
+   - Use the initial thresholds below as starting points. Adjust only when supported by device results, then repeat the local regression and affected phone checks on both platforms.
+   - Make a preliminary check with all four players; record device-specific observations and any remaining issues. Phase 7 contains the formal player-by-player calibration and its 90% success criterion.
+5. **Close Phase 4**
+   - Record evidence and resolve or explicitly defer issues; pass Phase 4 only after both platforms and all four players have been checked. Keep Phase 3 deployment acceptance separate.
+
 #### Phase 4 Checklist
 
 Update this checklist at the end of each Phase 4 work response. Mark implementation items complete after local verification; keep device-specific items open until tested on real phones.
 
+- [x] Document the Phase 4 sequence, proposed phone checks, and acceptance targets.
 - [x] Request motion permission only after Start; denied permission leaves tap-preview playback available.
 - [x] Implement touch note selection, separate start/stop thresholds, entry delay, and hysteresis.
 - [x] Implement shake-strength volume/filter mapping and direction-change retriggers with a minimum interval.
 - [x] Verify synthetic motion start, retrigger, stop, permission denial, preview fallback, and mobile-width layout in a desktop browser.
-- [ ] Test motion permission and live shake response on Android Chrome and iPhone Safari over HTTPS. **Pending Phase 3 deployment and device access.**
-- [ ] Calibrate soft, medium, and hard shake thresholds for all four players. **Pending real-phone tests; record results in Phase 7.**
-- [ ] Confirm stillness silence, low false-trigger rate, consistent stop delay, and differentiated shake strength on real phones.
+- [x] Recheck the local baseline, including player/note changes and console errors; record results and address any regressions.
+- [ ] Obtain access to a secure HTTPS origin and Android and iPhone test devices. **Pending deployment/access; admin handles Pages.**
+- [ ] Test motion permission, retry, preview fallback, and live shake response on Android Chrome and iPhone Safari; record device and browser details.
+- [ ] Test all four note selections, stillness, normal handling, shake strength/speed, and stop delay on both platforms against the targets above.
+- [ ] Perform preliminary soft, medium, and hard shake checks for all four players; tune and repeat regression tests if needed. **Formal calibration remains in Phase 7.**
 - [ ] Phase 4 acceptance passed; ready for Phase 5 enhancements.
+
+**Local recheck (20 December 2026):** Desktop Electron/Chromium 150 on localhost passed Start gating, simulated permission denial and retry, tap preview, synthetic stillness, entry delay, start, direction-change retrigger, stop, and player/note changes. A 390 × 844 viewport had no horizontal overflow; no sample-load or console errors were observed. Fixed a prematurely cleared playing indicator and stale player-change status; `node --test tests/phase4.test.js` passes both regression tests. Synthetic events do not establish real-phone performance or calibration.
 
 Initial shake thresholds are 3.0 m/s² to start and 1.5 m/s² to stop; treat them as starting values, not calibrated settings.
 
