@@ -16,7 +16,7 @@ It has all 14 steps, from lecturer approval to the concert.
 - [x] Lecturer's approval for the web app
 - [x] Main branch configured as the shared source
 - [x] Web app: pads play the notes
-- [ ] Web app: shake to play
+- [x] Web app: shake-to-play interaction implemented; phone testing pending
 - [ ] Shake limits tuned for all four players
 - [ ] Extras: tilt, mute area, colours, vibration
 - [ ] Four bamboo frames with phone holders

@@ -210,11 +210,13 @@ Update this checklist at the end of each Phase 3 work response. Check an item on
 - [ ] Test the deployed app on all four phones using Chrome on Android and Safari on iPhone as applicable. **Blocked until there is a live HTTPS URL and device access.**
 - [ ] Confirm each phone can start audio and play all four pads for its assigned player. **Blocked until there is a live HTTPS URL and device access.**
 - [ ] Confirm there are no unresolved asset, script, or browser errors; record device/browser results. **Blocked until deployment testing.**
-- [ ] Phase 3 acceptance passed; ready to begin Phase 4 shake detection.
+- [ ] Phase 3 acceptance passed; ready for on-device Phase 4 testing.
 
 **Deferred to Phase 4:** Motion permission prompts are not a Phase 3 acceptance requirement because shake detection has not been implemented yet. Request and test motion permission after an explicit Start action during Phase 4.
 
 **Phase 3 acceptance:** The published HTTPS app loads on all four phones without installation, each phone can start audio and play its assigned notes, and no unresolved deployment or asset errors remain.
+
+**Scheduling note:** Pages setup may be deferred while app development continues. Keep Phase 3 open until the live HTTPS site and phone checks pass; real sensor-permission and shake tests on phones still require HTTPS.
 
 ### Phase 4: Shake Detection
 
@@ -239,6 +241,21 @@ Verification:
 - Typical accidental movement does not trigger repeated notes.
 - Sound stops within a defined and consistent delay after shaking stops.
 - Both Android and iPhone tests pass.
+
+#### Phase 4 Checklist
+
+Update this checklist at the end of each Phase 4 work response. Mark implementation items complete after local verification; keep device-specific items open until tested on real phones.
+
+- [x] Request motion permission only after Start; denied permission leaves tap-preview playback available.
+- [x] Implement touch note selection, separate start/stop thresholds, entry delay, and hysteresis.
+- [x] Implement shake-strength volume/filter mapping and direction-change retriggers with a minimum interval.
+- [x] Verify synthetic motion start, retrigger, stop, permission denial, preview fallback, and mobile-width layout in a desktop browser.
+- [ ] Test motion permission and live shake response on Android Chrome and iPhone Safari over HTTPS. **Pending Phase 3 deployment and device access.**
+- [ ] Calibrate soft, medium, and hard shake thresholds for all four players. **Pending real-phone tests; record results in Phase 7.**
+- [ ] Confirm stillness silence, low false-trigger rate, consistent stop delay, and differentiated shake strength on real phones.
+- [ ] Phase 4 acceptance passed; ready for Phase 5 enhancements.
+
+Initial shake thresholds are 3.0 m/s² to start and 1.5 m/s² to stop; treat them as starting values, not calibrated settings.
 
 ### Phase 5: Expressive and Optional Features
 

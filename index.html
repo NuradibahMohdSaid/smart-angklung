@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#17251d">
-    <meta name="description" content="A four-player, touch-controlled angklung soundboard.">
+    <meta name="description" content="A four-player, shake-controlled angklung soundboard.">
     <title>Smart Angklung — Player Soundboard</title>
     <link rel="stylesheet" href="./style.css">
     <script src="./app.js" defer></script>
@@ -21,9 +21,9 @@
 
       <section class="console" aria-labelledby="page-title">
         <div class="console__intro">
-          <p class="eyebrow">Touch prototype <span class="eyebrow__rule"></span></p>
+          <p class="eyebrow">Motion prototype <span class="eyebrow__rule"></span></p>
           <h1 id="page-title">Find your <em>note.</em></h1>
-          <p class="intro-copy">Choose your part, wake the sound, then tap a pad to play.</p>
+          <p class="intro-copy">Choose your part, select a note, then shake to play.</p>
         </div>
 
         <div class="controls">
@@ -47,35 +47,35 @@
 
         <div class="pad-heading">
           <h2>Your four notes</h2>
-          <span class="pad-heading__hint">Tap to play <span aria-hidden="true">↓</span></span>
+          <span class="pad-heading__hint"><span id="interaction-hint">Tap to preview</span> <span aria-hidden="true">↓</span></span>
         </div>
 
         <div class="pads" id="pads" aria-label="Player note pads">
           <button class="pad pad--one" type="button" data-pad="0" disabled aria-label="Pad 1">
             <span class="pad__number">01</span>
             <span class="pad__note">—</span>
-            <span class="pad__action">Tap to play</span>
+            <span class="pad__action">Tap to preview</span>
           </button>
           <button class="pad pad--two" type="button" data-pad="1" disabled aria-label="Pad 2">
             <span class="pad__number">02</span>
             <span class="pad__note">—</span>
-            <span class="pad__action">Tap to play</span>
+            <span class="pad__action">Tap to preview</span>
           </button>
           <button class="pad pad--three" type="button" data-pad="2" disabled aria-label="Pad 3">
             <span class="pad__number">03</span>
             <span class="pad__note">—</span>
-            <span class="pad__action">Tap to play</span>
+            <span class="pad__action">Tap to preview</span>
           </button>
           <button class="pad pad--four" type="button" data-pad="3" disabled aria-label="Pad 4">
             <span class="pad__number">04</span>
             <span class="pad__note">—</span>
-            <span class="pad__action">Tap to play</span>
+            <span class="pad__action">Tap to preview</span>
           </button>
         </div>
 
         <div class="status-line" aria-live="polite" aria-atomic="true">
           <span class="status-line__indicator" id="status-indicator" aria-hidden="true"></span>
-          <p id="status-text">Start sound to unlock the pads.</p>
+          <p id="status-text">Start sound to unlock the pads and request motion access.</p>
         </div>
       </section>
 
