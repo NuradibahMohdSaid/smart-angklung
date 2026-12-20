@@ -203,13 +203,13 @@ Update this checklist at the end of each Phase 3 work response. Check an item on
 - [x] Document the Phase 3 sequence and acceptance checks.
 - [x] Confirm Phase 2 acceptance; locally test all 16 player/pad mappings and sample loads; push the release candidate from `dev`.
 - [x] Open a `dev` to `main` review PR: [PR #1](https://github.com/NuradibahMohdSaid/smart-angklung/pull/1).
-- [ ] Merge the reviewed release into `main`.
-- [ ] Enable GitHub Pages from the `main` branch root and confirm deployment succeeds.
-- [ ] Record the published HTTPS URL in the README.
-- [ ] Smoke-test the deployed page, styles, script, samples, and audio in a desktop browser.
-- [ ] Test the deployed app on all four phones using Chrome on Android and Safari on iPhone as applicable.
-- [ ] Confirm each phone can start audio and play all four pads for its assigned player.
-- [ ] Confirm there are no unresolved asset, script, or browser errors; record device/browser results.
+- [x] Merge the reviewed release into `main` through [PR #1](https://github.com/NuradibahMohdSaid/smart-angklung/pull/1).
+- [ ] Enable GitHub Pages from the `main` branch root and confirm deployment succeeds. **Blocked:** current GitHub access is `WRITE`, not `ADMIN`; the Pages API returns 404. A repository admin must enable Pages.
+- [ ] Record the published HTTPS URL in the README. **Blocked until Pages is enabled.**
+- [ ] Smoke-test the deployed page, styles, script, samples, and audio in a desktop browser. **Blocked until Pages is enabled.**
+- [ ] Test the deployed app on all four phones using Chrome on Android and Safari on iPhone as applicable. **Blocked until there is a live HTTPS URL and device access.**
+- [ ] Confirm each phone can start audio and play all four pads for its assigned player. **Blocked until there is a live HTTPS URL and device access.**
+- [ ] Confirm there are no unresolved asset, script, or browser errors; record device/browser results. **Blocked until deployment testing.**
 - [ ] Phase 3 acceptance passed; ready to begin Phase 4 shake detection.
 
 **Deferred to Phase 4:** Motion permission prompts are not a Phase 3 acceptance requirement because shake detection has not been implemented yet. Request and test motion permission after an explicit Start action during Phase 4.
