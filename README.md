@@ -14,12 +14,24 @@ It has all 14 steps, from lecturer approval to the concert.
 - [x] Concept and note layout
 - [x] 16 angklung sounds prepared
 - [x] Lecturer's approval for the web app
-- [ ] Web app: pads play the notes
+- [x] Main branch configured as the shared source
+- [x] Web app: pads play the notes
 - [ ] Web app: shake to play
 - [ ] Shake limits tuned for all four players
 - [ ] Extras: tilt, mute area, colours, vibration
 - [ ] Four bamboo frames with phone holders
 - [ ] Song, rehearsal and write-up
+
+## Repository setup
+
+- The `main` branch is the shared source branch.
+- The `dev` branch is available for feature development.
+- Lecturer approval and team tool/access setup are confirmed.
+- New browser application files belong in the repository root.
+- All playback audio belongs in `angklung_samples_ready/`.
+- Fetch and pull `dev` before starting feature work; push completed changes to `dev`.
+- Merge `dev` into `main` only after the change is reviewed and verified.
+- Do not commit assignment briefs, downloaded source packs, or temporary local test files.
 
 ## How it works
 
@@ -54,10 +66,11 @@ and chords are not affected.
 | File or folder | Contents |
 |---|---|
 | `Smart_Angklung_Group_Guide.pdf` | The idea, the 14 steps, jobs and concert checklist |
+| `project-development-plan.md` | The detailed phase-by-phase development plan |
 | `angklung_samples_ready` | The 16 notes for the app, plus listening tests |
 | `angklung_pd` | Optional: plays the notes from a laptop keyboard using [Pure Data](https://puredata.info/downloads/pure-data). Not tested yet, and not needed for the app |
 
-The app files (`index.html`, `style.css` and `app.js`) will go in the main folder.
+The app files (`index.html`, `style.css` and `app.js`) are in the main folder.
 
 ## Working together
 
