@@ -14,12 +14,21 @@ It has all 14 steps, from lecturer approval to the concert.
 - [x] Concept and note layout
 - [x] 16 angklung sounds prepared
 - [x] Lecturer's approval for the web app
+- [x] Main branch configured as the shared source
 - [ ] Web app: pads play the notes
 - [ ] Web app: shake to play
 - [ ] Shake limits tuned for all four players
 - [ ] Extras: tilt, mute area, colours, vibration
 - [ ] Four bamboo frames with phone holders
 - [ ] Song, rehearsal and write-up
+
+## Repository setup
+
+- The `main` branch is the shared source branch.
+- New browser application files belong in the repository root.
+- All playback audio belongs in `angklung_samples_ready/`.
+- Fetch and pull `main` before starting work; push completed changes to `main`.
+- Do not commit assignment briefs, downloaded source packs, or temporary local test files.
 
 ## How it works
 
